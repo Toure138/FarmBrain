@@ -1,0 +1,17 @@
+.ct { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 880px){ .ct { grid-template-columns: 1fr 1.2fr; } }
+
+.ct__info { display: flex; flex-direction: column; gap: 22px; }
+.ct__row { display: flex; gap: 14px; align-items: flex-start; }
+.ct__row span { font-size: 1.4rem; }
+.ct__row strong { color: var(--forest); font-family:'Poppins',sans-serif; }
+.ct__row p { margin: 2px 0 0; color: var(--muted); }
+
+.ct__form { padding: 30px; display: flex; flex-direction: column; gap: 16px; }
+.ct__form label { display: flex; flex-direction: column; gap: 7px; font-weight: 600; font-size: .9rem; color: var(--forest); }
+.ct__form input, .ct__form textarea { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: .95rem; outline: none; resize: vertical; }
+.ct__form input:focus, .ct__form textarea:focus { border-color: var(--green); }
+.ct__form button { justify-content: center; margin-top: 6px; }
+.ct__form button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.ct__ok { color: #1f9d4d; font-weight: 600; margin: 0; }
+.ct__err { color: #e0463e; font-weight: 600; margin: 0; }

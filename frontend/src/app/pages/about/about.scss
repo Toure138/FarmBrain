@@ -1,0 +1,13 @@
+.story { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 940px){ .story { grid-template-columns: 1.1fr 1fr; } }
+.story__txt h2 { margin-bottom: 18px; }
+
+.values { margin-top: 8px; }
+.value { padding: 28px 24px; }
+.value h3 { margin-bottom: 10px; color: var(--forest); }
+.value p { color: var(--muted); margin: 0; }
+
+.stack { max-width: 760px; }
+.stack .lead { margin: 8px 0 22px; }
+.stack__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.stack__tags span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #d8ece1; font-weight: 600; font-size: .86rem; padding: 8px 16px; border-radius: 999px; }

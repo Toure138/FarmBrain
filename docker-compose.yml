@@ -1,0 +1,12 @@
+services:
+  farmbrain:
+    build: .
+    image: farmbrain-site
+    container_name: farmbrain
+    ports:
+      - "8090:3100"          # site accessible sur http://localhost:8090
+    environment:
+      - PORT=3100
+      # Optionnel : active l'Assistant IA via Claude (sinon moteur par règles)
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    restart: unless-stopped

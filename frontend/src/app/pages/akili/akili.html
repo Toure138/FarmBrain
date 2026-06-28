@@ -1,0 +1,63 @@
+<!-- HERO -->
+<section class="phero phero--akili">
+  <div class="phero__overlay"></div>
+  <div class="container phero__inner">
+    <span class="eyebrow" style="color:var(--orange)">{{ 'akili.hero.eyebrow' | t }}</span>
+    <h1>{{ 'akili.hero.title' | t }}</h1>
+    <p class="phero__sub">{{ 'akili.hero.sub' | t }}</p>
+    <a routerLink="/contact" class="btn btn--primary">{{ 'akili.hero.cta' | t }} →</a>
+  </div>
+</section>
+
+<!-- POINTAGE VOCAL -->
+<section class="section">
+  <div class="container head" reveal>
+    <span class="eyebrow">{{ 'akili.voice.eyebrow' | t }}</span>
+    <h2>{{ 'akili.voice.title' | t }}</h2>
+    <p class="lead">{{ 'akili.voice.sub' | t }}</p>
+  </div>
+  <div class="container" reveal><fb-pointage-vocal /></div>
+</section>
+
+<!-- ASSISTANT IA -->
+<section class="section section--cream">
+  <div class="container assist" reveal>
+    <div class="assist__txt">
+      <span class="eyebrow">{{ 'akili.assistant.eyebrow' | t }}</span>
+      <h2>{{ 'akili.assistant.title' | t }}</h2>
+      <p class="lead">{{ 'akili.assistant.sub' | t }}</p>
+      <img src="/img/assistant-chat.png" alt="Assistant IA en production" class="assist__shot" loading="lazy" />
+    </div>
+    <div class="assist__widget"><fb-assistant-ia /></div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="section section--forest">
+  <div class="container head" reveal>
+    <span class="eyebrow">{{ 'akili.flow.eyebrow' | t }}</span>
+    <h2>{{ 'akili.flow.title' | t }}</h2>
+  </div>
+  <div class="container flow" reveal>
+    @for (f of flow; track f) {
+      <div class="flow__step">
+        <div class="flow__num">{{ f }}</div>
+        <h3>{{ 'akili.flow.' + f + '.t' | t }}</h3>
+        <p>{{ 'akili.flow.' + f + '.d' | t }}</p>
+      </div>
+      @if (f < 3) { <div class="flow__arrow">→</div> }
+    }
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section class="section">
+  <div class="container reports" reveal>
+    <div class="reports__txt">
+      <span class="eyebrow">{{ 'akili.reports.eyebrow' | t }}</span>
+      <h2>{{ 'akili.reports.title' | t }}</h2>
+      <p class="lead">{{ 'akili.reports.sub' | t }}</p>
+    </div>
+    <img src="/img/dashboard-teams.png" alt="Rapports Akili" class="feature-img reports__img" loading="lazy" />
+  </div>
+</section>

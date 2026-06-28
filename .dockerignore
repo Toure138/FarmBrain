@@ -1,0 +1,23 @@
+# Dépendances et builds (reconstruits dans l'image)
+**/node_modules
+frontend/dist
+frontend/.angular
+
+# Fichiers sources lourds du dossier i-Lab (non nécessaires à l'image)
+*.pptx
+*.pdf
+
+# Git / IDE / OS
+.git
+.gitignore
+**/.vscode
+**/.idea
+**/*.log
+.DS_Store
+Thumbs.db
+
+# Divers
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore

@@ -1,0 +1,65 @@
+<!-- HERO -->
+<section class="phero phero--robot">
+  <div class="phero__overlay"></div>
+  <div class="container phero__inner">
+    <span class="eyebrow" style="color:var(--orange)">{{ 'agribot.hero.eyebrow' | t }}</span>
+    <h1>{{ 'agribot.hero.title' | t }}</h1>
+    <p class="phero__sub">{{ 'agribot.hero.sub' | t }}</p>
+    <a routerLink="/contact" class="btn btn--primary">{{ 'agribot.hero.cta' | t }} →</a>
+  </div>
+</section>
+
+<!-- VISION IA -->
+<section class="section">
+  <div class="container head" reveal>
+    <span class="eyebrow">{{ 'agribot.vision.eyebrow' | t }}</span>
+    <h2>{{ 'agribot.vision.title' | t }}</h2>
+    <p class="lead">{{ 'agribot.vision.sub' | t }}</p>
+  </div>
+  <div class="container" reveal><fb-ai-vision /></div>
+</section>
+
+<!-- IOT -->
+<section class="section section--forest">
+  <div class="container head" reveal>
+    <span class="eyebrow">{{ 'agribot.iot.eyebrow' | t }}</span>
+    <h2>{{ 'agribot.iot.title' | t }}</h2>
+    <p class="lead">{{ 'agribot.iot.sub' | t }}</p>
+  </div>
+  @if (m(); as d) {
+    <div class="container grid grid-4 iot" reveal>
+      <div class="iot__card"><span class="iot__icon">💧</span><strong>{{ d.serre.humidite }}%</strong><small>{{ 'agribot.iot.humidite' | t }}</small><div class="iot__bar"><i [style.width.%]="d.serre.humidite"></i></div></div>
+      <div class="iot__card"><span class="iot__icon">🌡️</span><strong>{{ d.serre.temperature }}°C</strong><small>{{ 'agribot.iot.temp' | t }}</small><div class="iot__bar"><i [style.width.%]="d.serre.temperature*2.5"></i></div></div>
+      <div class="iot__card"><span class="iot__icon">☀️</span><strong>{{ d.serre.luminosite }}%</strong><small>{{ 'agribot.iot.lum' | t }}</small><div class="iot__bar"><i [style.width.%]="d.serre.luminosite"></i></div></div>
+      <div class="iot__card"><span class="iot__icon">🫧</span><strong>{{ d.serre.oxygene }}%</strong><small>{{ 'agribot.iot.o2' | t }}</small><div class="iot__bar"><i [style.width.%]="d.serre.oxygene*2.5"></i></div></div>
+    </div>
+    <p class="container iot__alert" reveal>⚠️ {{ 'agribot.iot.alert' | t }}</p>
+  }
+</section>
+
+<!-- SPECS -->
+<section class="section section--cream">
+  <div class="container head" reveal>
+    <span class="eyebrow">{{ 'agribot.specs.eyebrow' | t }}</span>
+    <h2>{{ 'agribot.specs.title' | t }}</h2>
+  </div>
+  <div class="container grid grid-4 specs" reveal>
+    @for (s of specs; track s) {
+      <div class="spec card">
+        <span class="spec__n">0{{ s }}</span>
+        <h3>{{ 'agribot.spec.' + s + '.t' | t }}</h3>
+        <p>{{ 'agribot.spec.' + s + '.d' | t }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <div class="container head" reveal><h2>{{ 'agribot.gallery.title' | t }}</h2></div>
+  <div class="container gallery" reveal>
+    @for (g of gallery; track g) {
+      <div class="gallery__item"><img [src]="g" alt="AgriBot" loading="lazy" /></div>
+    }
+  </div>
+</section>

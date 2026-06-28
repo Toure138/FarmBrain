@@ -1,0 +1,22 @@
+<header class="hdr" [class.hdr--solid]="scrolled() || menuOpen()">
+  <div class="container hdr__bar">
+    <a routerLink="/" class="hdr__brand" (click)="closeMenu()"><fb-logo /></a>
+
+    <nav class="hdr__nav" [class.is-open]="menuOpen()">
+      <a routerLink="/agribot" routerLinkActive="active" (click)="closeMenu()">{{ 'nav.agribot' | t }}</a>
+      <a routerLink="/akili" routerLinkActive="active" (click)="closeMenu()">{{ 'nav.akili' | t }}</a>
+      <a routerLink="/innovation" routerLinkActive="active" (click)="closeMenu()">{{ 'nav.innovation' | t }}</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">{{ 'nav.about' | t }}</a>
+      <a routerLink="/contact" class="hdr__cta" (click)="closeMenu()">{{ 'nav.contact' | t }}</a>
+    </nav>
+
+    <div class="hdr__right">
+      <button class="lang" (click)="i18n.toggle()" [attr.aria-label]="'switch language'">
+        <span [class.on]="i18n.lang()==='fr'">FR</span><i>/</i><span [class.on]="i18n.lang()==='en'">EN</span>
+      </button>
+      <button class="burger" (click)="toggleMenu()" aria-label="menu">
+        <span [class.x]="menuOpen()"></span>
+      </button>
+    </div>
+  </div>
+</header>

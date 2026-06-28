@@ -1,0 +1,36 @@
+.ai {
+  display: flex; flex-direction: column; height: 560px; max-height: 78vh;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.ai__bar { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--forest); color: #fff; }
+.ai__avatar { width: 40px; height: 40px; display: grid; place-items: center; background: rgba(255,255,255,.14); border-radius: 50%; font-size: 1.2rem; }
+.ai__bar strong { display: block; font-family:'Poppins',sans-serif; font-size: 1rem; }
+.ai__online { font-size: .74rem; color: #7bd389; }
+
+.ai__chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: var(--cream); }
+.ai__msg { display: flex; }
+.ai__msg.user { justify-content: flex-end; }
+.ai__bubble {
+  max-width: 84%; padding: 12px 16px; border-radius: 16px; font-size: .92rem; line-height: 1.55;
+  background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; box-shadow: var(--shadow-sm);
+}
+.ai__bubble strong { color: var(--forest-2); }
+.ai__msg.user .ai__bubble { background: var(--green); color: #fff; border: none; border-radius: 16px; border-bottom-right-radius: 4px; }
+
+.ai__typing { display: flex; gap: 5px; }
+.ai__typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: bounce 1.2s infinite; }
+.ai__typing span:nth-child(2){ animation-delay: .2s } .ai__typing span:nth-child(3){ animation-delay: .4s }
+@keyframes bounce { 0%,60%,100%{ transform: translateY(0); opacity:.5 } 30%{ transform: translateY(-6px); opacity:1 } }
+
+.ai__suggest { padding: 12px 16px 0; }
+.ai__suggest > span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.ai__chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.ai__chips button { background: var(--green-soft); border: none; color: var(--forest-2); font-size: .8rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: .2s; }
+.ai__chips button:hover { background: var(--green); color: #fff; }
+
+.ai__input { display: flex; gap: 10px; padding: 14px 16px 18px; }
+.ai__input input { flex: 1; border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 18px; font-size: .92rem; font-family: inherit; outline: none; }
+.ai__input input:focus { border-color: var(--green); }
+.ai__input button { width: 46px; height: 46px; border: none; border-radius: 50%; background: var(--green); color: #fff; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+.ai__input button:disabled { opacity: .5; cursor: not-allowed; }

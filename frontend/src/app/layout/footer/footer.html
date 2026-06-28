@@ -1,0 +1,37 @@
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <fb-logo [light]="true" />
+      <p class="ftr__tag">{{ 'footer.tagline' | t }}</p>
+      <span class="pill pill--live">{{ 'badge.live' | t }}</span>
+    </div>
+
+    <div class="ftr__col">
+      <h4>{{ 'footer.solutions' | t }}</h4>
+      <a routerLink="/agribot">AgriBot</a>
+      <a routerLink="/akili">Akili</a>
+      <a routerLink="/innovation">{{ 'nav.innovation' | t }}</a>
+    </div>
+
+    <div class="ftr__col">
+      <h4>{{ 'footer.company' | t }}</h4>
+      <a routerLink="/about">{{ 'nav.about' | t }}</a>
+      <a routerLink="/contact">{{ 'nav.contact' | t }}</a>
+      <span class="ftr__muted">i-Lab 2026</span>
+    </div>
+
+    <div class="ftr__col">
+      <h4>{{ 'footer.contact' | t }}</h4>
+      <span class="ftr__muted">Abidjan, Côte d'Ivoire</span>
+      <a href="mailto:abdoulaziztoure138@gmail.com">abdoulaziztoure138&#64;gmail.com</a>
+      <a href="tel:+2250575817894">+225 05 75 81 79 94</a>
+    </div>
+  </div>
+
+  <div class="ftr__bottom">
+    <div class="container ftr__bottom-in">
+      <span>© {{ year }} FarmBrain — AgriSmart Platform</span>
+      <span>{{ 'footer.madein' | t }}</span>
+    </div>
+  </div>
+</footer>

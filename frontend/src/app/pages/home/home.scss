@@ -1,0 +1,56 @@
+/* HERO */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero__overlay { position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(110deg, rgba(7,28,20,.92) 0%, rgba(10,42,32,.78) 45%, rgba(14,59,46,.42) 100%); }
+.hero__inner { position: relative; z-index: 2; max-width: 760px; padding-top: 90px; padding-bottom: 60px; }
+.hero__pill { background: rgba(255,255,255,.14); color: #c8f5d4; }
+.hero__pill::before { background: #5dffa0; }
+.hero__eyebrow { margin: 22px 0 10px; font-family:'Poppins',sans-serif; font-weight: 600; letter-spacing: .04em; color: var(--orange); text-transform: uppercase; font-size: .82rem; }
+.hero__title { color: #fff; margin-bottom: 18px; }
+.hero__sub { font-size: 1.18rem; color: #d8ece1; max-width: 60ch; margin-bottom: 30px; }
+.hero__cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* PROOF */
+.proof { display: grid; gap: 18px; grid-template-columns: repeat(2,1fr); margin-top: 40px; }
+@media (min-width: 880px){ .proof { grid-template-columns: repeat(5,1fr); } }
+.proof__item { text-align: center; padding: 22px 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.proof__item strong { display: block; font-family:'Poppins',sans-serif; font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2.1rem); color: var(--forest); line-height: 1.1; }
+.proof__item span { font-size: .82rem; color: var(--muted); }
+.proof__note { margin-top: 26px; color: var(--muted); font-size: .88rem; }
+
+/* PRODUCTS */
+.lead.text-center { margin-left:auto; margin-right:auto; }
+.prod { margin-top: 48px; }
+.prod__card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; }
+.prod__card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.prod__img { aspect-ratio: 16/10; overflow: hidden; background: #0b1f17; }
+.prod__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.prod__card:hover .prod__img img { transform: scale(1.05); }
+.prod__body { padding: 26px 26px 30px; }
+.prod__body h3 { font-size: 1.7rem; margin: 14px 0 8px; }
+.prod__body p { color: var(--muted); }
+.prod__link { font-family:'Poppins',sans-serif; font-weight: 600; color: var(--green); }
+.prod__link:hover { color: var(--orange); }
+
+/* INNOVATIONS */
+.innov { margin-top: 48px; }
+.innov__card { display: block; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 26px 22px; transition: .25s; }
+.innov__card:hover { background: rgba(255,255,255,.1); transform: translateY(-5px); border-color: rgba(243,156,18,.5); }
+.innov__icon { font-size: 2rem; display: block; margin-bottom: 14px; }
+.innov__card h3 { color: #fff; margin-bottom: 8px; }
+.innov__card p { color: #b9d3c6; font-size: .92rem; margin: 0; }
+
+/* TESTIMONIALS */
+.testi { margin-top: 48px; }
+.testi__card { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px 26px; }
+.testi__quote { position: absolute; top: 6px; left: 20px; font-family:'Poppins',sans-serif; font-size: 4rem; color: var(--green); opacity: .25; line-height: 1; }
+.testi__card blockquote { margin: 14px 0 18px; font-size: 1.02rem; color: var(--ink); line-height: 1.6; }
+.testi__card figcaption strong { display: block; color: var(--forest); font-family:'Poppins',sans-serif; }
+.testi__card figcaption span { font-size: .85rem; color: var(--muted); }
+
+/* CTA */
+.cta { background: linear-gradient(120deg, var(--forest) 0%, var(--forest-2) 60%, #1c6b41 100%); color: #fff; }
+.cta__inner { text-align: center; padding: clamp(56px,8vw,100px) 0; }
+.cta__inner h2 { color: #fff; }
+.cta__inner p { color: #cfe6da; max-width: 50ch; margin: 0 auto 26px; font-size: 1.1rem; }

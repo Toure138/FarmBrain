@@ -1,0 +1,39 @@
+<div class="ai">
+  <div class="ai__bar">
+    <span class="ai__avatar">🤖</span>
+    <div>
+      <strong>{{ 'assistant.title' | t }}</strong>
+      <span class="ai__online">● online</span>
+    </div>
+  </div>
+
+  <div class="ai__chat" #scroller>
+    @for (m of messages(); track $index) {
+      <div class="ai__msg" [class.user]="m.role==='user'">
+        <div class="ai__bubble" [innerHTML]="m.html"></div>
+      </div>
+    }
+    @if (busy()) {
+      <div class="ai__msg">
+        <div class="ai__bubble ai__typing"><span></span><span></span><span></span></div>
+      </div>
+    }
+  </div>
+
+  <div class="ai__suggest">
+    <span>{{ 'assistant.suggest' | t }}</span>
+    <div class="ai__chips">
+      @for (s of suggestions; track s) {
+        <button (click)="useSuggestion(s)">{{ s | t }}</button>
+      }
+    </div>
+  </div>
+
+  <form class="ai__input" (submit)="onEnter($event)">
+    <input [value]="input()" (input)="input.set($any($event.target).value)"
+           [placeholder]="'assistant.placeholder' | t" [disabled]="busy()" />
+    <button type="submit" [disabled]="busy() || !input().trim()" aria-label="send">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m3 3 18 9-18 9 4-9-4-9Zm5.5 9H21"/></svg>
+    </button>
+  </form>
+</div>

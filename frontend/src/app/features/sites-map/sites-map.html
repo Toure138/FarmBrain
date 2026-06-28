@@ -1,0 +1,40 @@
+<div class="map">
+  <div class="map__stage">
+    <img src="/img/sites-map.png" alt="Carte des sites FarmBrain en Côte d'Ivoire" />
+    @for (s of sites(); track s.id) {
+      <button class="map__pin" [class.on]="active()?.id===s.id"
+              [style.left.%]="s.x" [style.top.%]="s.y"
+              (click)="select(s)" [attr.aria-label]="s.nom">
+        <span class="map__dot"></span>
+      </button>
+    }
+
+    @if (active(); as a) {
+      <div class="map__pop" [style.left.%]="a.x" [style.top.%]="a.y">
+        <strong>{{ a.nom }}</strong>
+        <span class="map__pop-row">📍 {{ a.region }}</span>
+        <span class="map__pop-row">🌱 {{ a.culture }}</span>
+        <span class="map__pop-row">👥 {{ a.membres }} membres · {{ a.equipes }} équipes</span>
+        <span class="map__pop-row">🧑‍🌾 {{ a.chef }}</span>
+      </div>
+    }
+  </div>
+
+  <aside class="map__panel">
+    @if (metrics(); as m) {
+      <div class="map__kpis">
+        <div class="map__kpi"><strong><count-up [value]="m.sitesActifs" /></strong><small>{{ 'home.proof.sites' | t }}</small></div>
+        <div class="map__kpi"><strong><count-up [value]="m.equipes" /></strong><small>équipes</small></div>
+        <div class="map__kpi"><strong><count-up [value]="m.membres" /></strong><small>membres</small></div>
+      </div>
+    }
+    <div class="map__list">
+      @for (s of sites(); track s.id) {
+        <button class="map__item" [class.on]="active()?.id===s.id" (click)="select(s)">
+          <span class="map__item-name">{{ s.nom }}</span>
+          <span class="map__item-meta">{{ s.culture }} · {{ s.membres }}</span>
+        </button>
+      }
+    </div>
+  </aside>
+</div>

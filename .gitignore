@@ -1,0 +1,27 @@
+# Dépendances
+**/node_modules
+
+# Builds
+frontend/dist
+frontend/.angular
+frontend/.angular/cache
+
+# Env
+.env
+*.local
+
+# Logs
+**/*.log
+npm-debug.log*
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Fichiers sources lourds du dossier i-Lab (binaires volumineux, hors application)
+# Les images utiles sont déjà extraites dans frontend/public/img.
+*.pptx
+*.pdf

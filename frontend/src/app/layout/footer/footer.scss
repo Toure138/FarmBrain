@@ -1,0 +1,12 @@
+.ftr { background: var(--forest-3); color: #c7ddd1; }
+.ftr__grid {
+  display: grid; gap: 36px; padding: 64px 24px 44px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px){ .ftr__grid { grid-template-columns: 1.8fr 1fr 1fr 1.2fr; } }
+.ftr__tag { margin: 14px 0 16px; max-width: 34ch; color: #9fc1b2; font-size: .96rem; }
+.ftr__col h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; }
+.ftr__col a, .ftr__muted { display: block; color: #a9c8ba; padding: 6px 0; font-size: .94rem; }
+.ftr__col a:hover { color: var(--orange); }
+.ftr__bottom { border-top: 1px solid rgba(255,255,255,.1); }
+.ftr__bottom-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 20px 24px; font-size: .85rem; color: #87a99a; }

@@ -1,0 +1,29 @@
+{
+  "enProductionDepuis": "2025-02",
+  "utilisateursActifs": 989,
+  "sitesActifs": 9,
+  "equipes": 43,
+  "membres": 2405,
+  "activites": 105,
+  "totalPointages": 57056,
+  "montantTotalVerseFcfa": 106317387,
+  "montantTotalVerseEur": 162000,
+  "caAnnuelFcfa": 10000000,
+  "caAnnuelEur": 15245,
+  "tauxPresence": 69,
+  "tauxAbsence": 31,
+  "presents": 41498,
+  "absents": 15431,
+  "conges": 127,
+  "validations": {
+    "chefEquipe": 57056,
+    "chefSite": 36404,
+    "chefPlantation": 11904
+  },
+  "serre": {
+    "humidite": 56,
+    "temperature": 26,
+    "luminosite": 99,
+    "oxygene": 31
+  }
+}

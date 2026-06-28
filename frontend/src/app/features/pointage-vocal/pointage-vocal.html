@@ -1,0 +1,52 @@
+<div class="pv">
+  <div class="pv__device">
+    <div class="pv__notch"></div>
+    <div class="pv__screen">
+      <div class="pv__head">
+        <span class="pv__title">🎙️ Pointage Vocal</span>
+        <span class="pv__lang-badge">{{ activeLang().label }}</span>
+      </div>
+
+      <div class="pv__langs">
+        @for (l of langs; track l.code) {
+          <button [class.on]="activeLang().code===l.code" (click)="selectLang(l.code)">{{ l.label }}</button>
+        }
+      </div>
+
+      <button class="pv__mic" [class.live]="listening()" (click)="toggleMic()">
+        <span class="pv__ring"></span>
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+      </button>
+      <p class="pv__status">{{ (listening() ? 'voice.listening' : 'voice.start') | t }}</p>
+
+      @if (transcript()) {
+        <div class="pv__block">
+          <small>{{ 'voice.transcript' | t }}</small>
+          <p class="pv__transcript">“{{ transcript() }}”</p>
+        </div>
+      }
+
+      @if (parsed(); as p) {
+        <div class="pv__parsed">
+          <small>{{ 'voice.parsed' | t }}</small>
+          <div class="pv__row"><span>👤</span><b>{{ p.nom }}</b></div>
+          <div class="pv__row"><span>✅</span>{{ 'voice.status.present' | t }}</div>
+          <div class="pv__row"><span>🌱</span>{{ p.activite }}</div>
+          @if (!sent()) {
+            <button class="btn btn--green pv__send" (click)="send()">{{ 'voice.send' | t }}</button>
+          } @else {
+            <p class="pv__sent">{{ 'voice.sent' | t }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="pv__side">
+    @if (!supported || !activeLang().speech) {
+      <p class="pv__note">{{ 'voice.unsupported' | t }}</p>
+    }
+    <p class="pv__hint">{{ 'voice.hint' | t }}</p>
+    <button class="btn btn--dark" (click)="playDemo()">{{ 'voice.demo' | t }}</button>
+  </div>
+</div>

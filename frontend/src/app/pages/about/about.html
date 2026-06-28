@@ -1,0 +1,44 @@
+<section class="phero">
+  <div class="container phero__inner">
+    <span class="eyebrow" style="color:var(--orange)">{{ 'about.hero.eyebrow' | t }}</span>
+    <h1>{{ 'about.hero.title' | t }}</h1>
+    <p class="phero__sub">{{ 'about.hero.sub' | t }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container story" reveal>
+    <div class="story__txt">
+      <h2>{{ 'about.story.title' | t }}</h2>
+      <p class="lead">{{ 'about.story.p1' | t }}</p>
+      <p>{{ 'about.story.p2' | t }}</p>
+    </div>
+    <img src="/img/team-robot.png" alt="Équipe FarmBrain" class="feature-img" loading="lazy" />
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container head text-center mx-auto" reveal style="margin-left:auto;margin-right:auto">
+    <h2 class="text-center">{{ 'about.values.title' | t }}</h2>
+  </div>
+  <div class="container grid grid-3 values" reveal>
+    @for (v of values; track v) {
+      <div class="value card">
+        <h3>{{ 'about.value.' + v + '.t' | t }}</h3>
+        <p>{{ 'about.value.' + v + '.d' | t }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section section--forest">
+  <div class="container stack" reveal>
+    <h2>{{ 'about.stack.title' | t }}</h2>
+    <p class="lead">{{ 'about.stack.sub' | t }}</p>
+    <div class="stack__tags">
+      <span>React 18</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span>
+      <span>Supabase</span><span>JWT Auth</span><span>IoT</span><span>Computer Vision</span>
+    </div>
+    <a routerLink="/contact" class="btn btn--primary">{{ 'home.cta.btn' | t }} →</a>
+  </div>
+</section>

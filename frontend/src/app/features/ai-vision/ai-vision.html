@@ -1,0 +1,49 @@
+<div class="vis">
+  <div class="vis__stage" [class.scanning]="state()==='running'">
+    <img src="/img/robot-field.png" alt="Champ analysé par AgriBot" />
+    @if (state()==='running') { <div class="vis__scan"></div> }
+
+    @for (b of boxes(); track $index) {
+      <div class="vis__box" [class.show]="b.shown" [class.disease]="b.type==='disease'"
+           [style.left.%]="b.x" [style.top.%]="b.y" [style.width.%]="b.w" [style.height.%]="b.h">
+        <span class="vis__tag">
+          {{ (b.type==='healthy' ? 'vision.healthy' : 'vision.disease') | t }} · {{ b.conf }}%
+        </span>
+      </div>
+    }
+
+    <div class="vis__hud">
+      <span class="dot" [class.live]="state()==='running'"></span>
+      AgriBot Vision · {{ state()==='running' ? ('vision.running' | t) : 'CNN v2' }}
+    </div>
+  </div>
+
+  <div class="vis__panel">
+    <div class="vis__stats">
+      <div class="vis__stat">
+        <strong>{{ counted() }}</strong>
+        <small>{{ 'vision.counted' | t }}</small>
+      </div>
+      <div class="vis__stat ok">
+        <strong>{{ healthyCount }}</strong>
+        <small>{{ 'vision.healthy' | t }}</small>
+      </div>
+      <div class="vis__stat bad">
+        <strong>{{ diseaseCount }}</strong>
+        <small>{{ 'vision.disease' | t }}</small>
+      </div>
+      <div class="vis__stat">
+        <strong>{{ confidence() }}%</strong>
+        <small>{{ 'vision.confidence' | t }}</small>
+      </div>
+    </div>
+
+    <div class="vis__actions">
+      <button class="btn btn--green" (click)="run()" [disabled]="state()==='running'">
+        {{ (state()==='running' ? 'vision.running' : 'vision.run') | t }}
+      </button>
+      <button class="btn btn--dark" (click)="reset()" [disabled]="state()==='idle'">{{ 'vision.reset' | t }}</button>
+    </div>
+    <p class="vis__caption">{{ 'vision.caption' | t }}</p>
+  </div>
+</div>

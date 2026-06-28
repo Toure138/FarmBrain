@@ -1,0 +1,32 @@
+.map { display: grid; gap: 24px; }
+@media (min-width: 940px){ .map { grid-template-columns: 1.7fr 1fr; } }
+
+.map__stage { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); background: #eaf3ee; }
+.map__stage img { width: 100%; display: block; }
+
+.map__pin { position: absolute; transform: translate(-50%,-50%); width: 26px; height: 26px; background: none; border: none; cursor: pointer; padding: 0; z-index: 2; }
+.map__dot { display: block; width: 16px; height: 16px; margin: 5px; border-radius: 50%; background: var(--orange); border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: transform .2s; }
+.map__pin:hover .map__dot { transform: scale(1.2); }
+.map__pin.on .map__dot { background: var(--green); box-shadow: 0 0 0 0 rgba(63,163,77,.6); animation: pinPulse 1.6s infinite; }
+@keyframes pinPulse { 0%{ box-shadow:0 0 0 0 rgba(63,163,77,.55) } 70%{ box-shadow:0 0 0 12px rgba(63,163,77,0) } 100%{ box-shadow:0 0 0 0 rgba(63,163,77,0) } }
+
+.map__pop {
+  position: absolute; transform: translate(-50%, -120%); z-index: 5;
+  background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px; min-width: 200px;
+  border: 1px solid var(--line); pointer-events: none;
+}
+.map__pop strong { display: block; font-family:'Poppins',sans-serif; color: var(--forest); margin-bottom: 6px; }
+.map__pop-row { display: block; font-size: .82rem; color: var(--muted); padding: 2px 0; }
+
+.map__panel { display: flex; flex-direction: column; gap: 16px; }
+.map__kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.map__kpi { background: var(--forest); color: #fff; border-radius: 14px; padding: 14px 10px; text-align: center; }
+.map__kpi strong { display: block; font-family:'Poppins',sans-serif; font-size: 1.5rem; }
+.map__kpi small { font-size: .68rem; color: #9fc1b2; }
+
+.map__list { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.map__item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; transition: .2s; }
+.map__item:hover { border-color: var(--green); }
+.map__item.on { background: var(--green-soft); border-color: var(--green); }
+.map__item-name { font-weight: 600; color: var(--forest); font-size: .92rem; }
+.map__item-meta { font-size: .76rem; color: var(--muted); }

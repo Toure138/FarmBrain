@@ -1,0 +1,11 @@
+[
+  { "id": "babokon-agrume", "nom": "Babokon Agrume", "region": "Agnéby-Tiassa", "culture": "Agrumes", "x": 67, "y": 60, "equipes": 12, "membres": 640, "chef": "Naminata Kone" },
+  { "id": "babokon-palmier", "nom": "Babokon Palmier", "region": "Agnéby-Tiassa", "culture": "Palmier", "x": 71, "y": 55, "equipes": 8, "membres": 410, "chef": "Ibrahim Bagaya" },
+  { "id": "agboville-offa", "nom": "Agboville Offa", "region": "Agnéby-Tiassa", "culture": "Maraîchère", "x": 64, "y": 64, "equipes": 6, "membres": 330, "chef": "Rodrigue Langui Kouamé" },
+  { "id": "agboville-bonikro", "nom": "Agboville Bonikro", "region": "Agnéby-Tiassa", "culture": "Agrumes", "x": 63, "y": 62, "equipes": 5, "membres": 280, "chef": "Kouakou Koffi" },
+  { "id": "agboville-usine", "nom": "Agboville Usine", "region": "N'Zi/Sud-Comoé", "culture": "Transformation", "x": 65, "y": 66, "equipes": 4, "membres": 210, "chef": "Monique Aya" },
+  { "id": "alepe", "nom": "Alepe", "region": "N'Zi/Sud-Comoé", "culture": "Palmier", "x": 76, "y": 63, "equipes": 3, "membres": 150, "chef": "Wamogo Sekongo" },
+  { "id": "tamabo", "nom": "Tamabo", "region": "N'Zi/Sud-Comoé", "culture": "Maraîchère", "x": 79, "y": 73, "equipes": 2, "membres": 95, "chef": "Gentille Awissoki" },
+  { "id": "blidouba", "nom": "Blidouba", "region": "Bas-Sassandra", "culture": "Maraîchère", "x": 42, "y": 80, "equipes": 2, "membres": 90, "chef": "Yao Pierre Harding Kouamé" },
+  { "id": "abidjan-hub", "nom": "Abidjan (Hub)", "region": "Sud-Comoé", "culture": "Multi-sites", "x": 70, "y": 78, "equipes": 1, "membres": 200, "chef": "Direction FarmBrain" }
+]

@@ -1,0 +1,121 @@
+<!-- HERO -->
+<section class="hero">
+  <video class="hero__bg" autoplay muted loop playsinline poster="/img/robot-field.png">
+    <source src="/img/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="hero__overlay"></div>
+  <div class="container hero__inner">
+    <span class="pill pill--live hero__pill">{{ 'badge.live' | t }}</span>
+    <p class="hero__eyebrow">{{ 'home.hero.eyebrow' | t }}</p>
+    <h1 class="hero__title">{{ 'home.hero.title' | t }}</h1>
+    <p class="hero__sub">{{ 'home.hero.sub' | t }}</p>
+    <div class="hero__cta">
+      <a routerLink="/agribot" class="btn btn--primary">{{ 'home.hero.cta1' | t }} →</a>
+      <a routerLink="/akili" class="btn btn--ghost">{{ 'home.hero.cta2' | t }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section section--cream">
+  <div class="container text-center" reveal>
+    <span class="eyebrow mx-auto">{{ 'home.proof.eyebrow' | t }}</span>
+    <h2>{{ 'home.proof.title' | t }}</h2>
+  </div>
+  @if (m(); as d) {
+    <div class="container proof" reveal>
+      <div class="proof__item"><strong><count-up [value]="d.utilisateursActifs" /></strong><span>{{ 'home.proof.users' | t }}</span></div>
+      <div class="proof__item"><strong><count-up [value]="d.totalPointages" /></strong><span>{{ 'home.proof.pointages' | t }}</span></div>
+      <div class="proof__item"><strong><count-up [value]="d.montantTotalVerseFcfa" /></strong><span>{{ 'home.proof.montant' | t }}</span></div>
+      <div class="proof__item"><strong><count-up [value]="d.sitesActifs" /></strong><span>{{ 'home.proof.sites' | t }}</span></div>
+      <div class="proof__item"><strong><count-up [value]="d.tauxPresence" suffix="%" /></strong><span>{{ 'home.proof.presence' | t }}</span></div>
+    </div>
+  }
+  <p class="container text-center proof__note">{{ 'home.proof.note' | t }}</p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <div class="container text-center" reveal>
+    <span class="eyebrow mx-auto">{{ 'home.products.eyebrow' | t }}</span>
+    <h2>{{ 'home.products.title' | t }}</h2>
+    <p class="lead mx-auto text-center">{{ 'home.products.sub' | t }}</p>
+  </div>
+  <div class="container grid grid-2 prod" reveal>
+    <article class="prod__card">
+      <div class="prod__img"><img src="/img/dashboard-assistant.png" alt="Akili dashboard" /></div>
+      <div class="prod__body">
+        <span class="pill pill--live">{{ 'home.product.akili.tag' | t }}</span>
+        <h3>{{ 'home.product.akili.title' | t }}</h3>
+        <p>{{ 'home.product.akili.desc' | t }}</p>
+        <a routerLink="/akili" class="prod__link">{{ 'common.discover' | t }} Akili →</a>
+      </div>
+    </article>
+    <article class="prod__card">
+      <div class="prod__img"><img src="/img/robot-field.png" alt="AgriBot robot" /></div>
+      <div class="prod__body">
+        <span class="pill">{{ 'home.product.agribot.tag' | t }}</span>
+        <h3>{{ 'home.product.agribot.title' | t }}</h3>
+        <p>{{ 'home.product.agribot.desc' | t }}</p>
+        <a routerLink="/agribot" class="prod__link">{{ 'common.discover' | t }} AgriBot →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- INNOVATIONS -->
+<section class="section section--forest">
+  <div class="container text-center" reveal>
+    <span class="eyebrow mx-auto">{{ 'home.innov.eyebrow' | t }}</span>
+    <h2>{{ 'home.innov.title' | t }}</h2>
+    <p class="lead mx-auto text-center">{{ 'home.innov.sub' | t }}</p>
+  </div>
+  <div class="container grid grid-4 innov" reveal>
+    @for (i of innovations; track i.t) {
+      <a [routerLink]="i.link" class="innov__card">
+        <span class="innov__icon">{{ i.icon }}</span>
+        <h3>{{ i.t | t }}</h3>
+        <p>{{ i.d | t }}</p>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section section--cream">
+  <div class="container text-center" reveal>
+    <span class="eyebrow mx-auto">{{ 'home.map.eyebrow' | t }}</span>
+    <h2>{{ 'home.map.title' | t }}</h2>
+    <p class="lead mx-auto text-center">{{ 'home.map.sub' | t }}</p>
+  </div>
+  <div class="container" reveal><fb-sites-map /></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container text-center" reveal>
+    <span class="eyebrow mx-auto">{{ 'home.testi.eyebrow' | t }}</span>
+    <h2>{{ 'home.testi.title' | t }}</h2>
+  </div>
+  <div class="container grid grid-3 testi" reveal>
+    @for (t of testimonials; track t) {
+      <figure class="testi__card">
+        <div class="testi__quote">“</div>
+        <blockquote>{{ 'testi.' + t + '.quote' | t }}</blockquote>
+        <figcaption>
+          <strong>{{ 'testi.' + t + '.author' | t }}</strong>
+          <span>{{ 'testi.' + t + '.role' | t }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container cta__inner" reveal>
+    <h2>{{ 'home.cta.title' | t }}</h2>
+    <p>{{ 'home.cta.sub' | t }}</p>
+    <a routerLink="/contact" class="btn btn--primary">{{ 'home.cta.btn' | t }} →</a>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<section class="phero">
+  <div class="container phero__inner">
+    <span class="eyebrow" style="color:var(--orange)">{{ 'contact.hero.eyebrow' | t }}</span>
+    <h1>{{ 'contact.hero.title' | t }}</h1>
+    <p class="phero__sub">{{ 'contact.hero.sub' | t }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ct">
+    <div class="ct__info">
+      <div class="ct__row"><span>📍</span><div><strong>Abidjan</strong><p>Côte d'Ivoire</p></div></div>
+      <div class="ct__row"><span>✉️</span><div><strong>Email</strong><p><a href="mailto:abdoulaziztoure138@gmail.com">abdoulaziztoure138&#64;gmail.com</a></p></div></div>
+      <div class="ct__row"><span>📞</span><div><strong>Téléphone</strong><p><a href="tel:+2250575817894">+225 05 75 81 79 94</a></p></div></div>
+      <span class="pill pill--live">{{ 'badge.live' | t }}</span>
+    </div>
+
+    <form class="ct__form card" (ngSubmit)="submit()" #f="ngForm">
+      <label>
+        {{ 'contact.form.name' | t }}
+        <input name="nom" [(ngModel)]="model.nom" required />
+      </label>
+      <label>
+        {{ 'contact.form.email' | t }}
+        <input name="email" type="email" [(ngModel)]="model.email" required />
+      </label>
+      <label>
+        {{ 'contact.form.message' | t }}
+        <textarea name="message" rows="5" [(ngModel)]="model.message"></textarea>
+      </label>
+      <button type="submit" class="btn btn--green" [disabled]="f.invalid || status()==='sending'">
+        {{ (status()==='sending' ? 'contact.form.sending' : 'contact.form.send') | t }}
+      </button>
+      @if (status()==='ok') { <p class="ct__ok">{{ 'contact.form.ok' | t }}</p> }
+      @if (status()==='err') { <p class="ct__err">{{ 'contact.form.err' | t }}</p> }
+    </form>
+  </div>
+</section>

@@ -42,6 +42,16 @@ Le `Dockerfile` est multi-stage : il build Angular puis lance un conteneur Node 
 **et** l'API sur le même port (3100 interne, mappé sur 8090). Pour activer Claude :
 `docker run -e ANTHROPIC_API_KEY=sk-ant-... -p 8090:3100 farmbrain-site`.
 
+### Déploiement sur Render
+Le dépôt contient un Blueprint [`render.yaml`](render.yaml) (service Docker unique).
+
+1. Sur [dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint**.
+2. Connecter le dépôt **Toure138/FarmBrain** → Render lit `render.yaml` et crée le service `farmbrain`.
+3. **Apply** → Render build le Dockerfile et déploie. URL publique : `https://farmbrain.onrender.com`.
+
+Health check : `/api/metrics`. `autoDeploy` est activé → chaque push sur `main` redéploie.
+Plan `free` : le service s'endort après ~15 min d'inactivité (réveil en ~30 s à la 1ʳᵉ requête).
+
 ### Assistant IA avec Claude (optionnel)
 ```bash
 # PowerShell

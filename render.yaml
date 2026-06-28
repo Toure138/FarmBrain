@@ -1,0 +1,18 @@
+# Blueprint Render — déploie FarmBrain (site + API) en un service Docker.
+# Sur Render : New + → Blueprint → sélectionner le dépôt Toure138/FarmBrain.
+services:
+  - type: web
+    name: farmbrain
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt          # proche de l'Afrique de l'Ouest ; ou "oregon"
+    branch: main
+    healthCheckPath: /api/metrics
+    autoDeploy: true           # redéploie à chaque push sur main
+    envVars:
+      - key: PORT
+        value: 10000           # Render route le trafic public vers ce port
+      # Optionnel — active l'Assistant IA via Claude (sinon moteur par règles) :
+      # - key: ANTHROPIC_API_KEY
+      #   sync: false

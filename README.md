@@ -1,7 +1,6 @@
 # FarmBrain — Site web vitrine
 
-Site vitrine bilingue (FR/EN) de l'écosystème **FarmBrain**, inspiré de
-[naio-technologies.com](https://www.naio-technologies.com/) mais enrichi de **4 démos d'IA interactives**.
+Site vitrine bilingue (FR/EN) de l'écosystème **FarmBrain**
 
 - **AgriBot** — robot agricole autonome (vision par ordinateur + serre IoT)
 - **Akili** — plateforme de gestion RH / pointage / paie des plantations (en production depuis fév. 2025)
